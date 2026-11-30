@@ -168,7 +168,8 @@ function icon(k){
     html:'<div class="mk s-'+k+(anim?' blink':'')+'">'+(anim?'<span class="pulse" style="background:'+col[k]+'"></span>':'')+'<i style="background:'+col[k]+'"></i></div>'});
 }
 const norm = t => String(t||'').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
-const stesso = (a,b) => norm(a.luogo) === norm(b.luogo) || (Math.abs(a.lat-b.lat) < 0.0004 && Math.abs(a.lon-b.lon) < 0.0005);
+const haSpazio = e => (dati.spazi || []).some(sp => norm(sp.luogo) === norm(e.luogo));
+const stesso = (e,sp) => norm(e.luogo) === norm(sp.luogo) || (!haSpazio(e) && Math.abs(e.lat-sp.lat) < 0.0004 && Math.abs(e.lon-sp.lon) < 0.0005);
 const iconSpazio = L.divIcon({className:'', iconSize:[14,14], iconAnchor:[7,7], html:'<div class="sp"></div>'});
 function gmaps(e){ return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.luogo+', '+e.citta); }
 
