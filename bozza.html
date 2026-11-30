@@ -110,7 +110,7 @@ aside h2{font:400 26px/1.1 Shrikhand,Georgia,serif;color:var(--violet);margin:6p
   <aside>
     <h2 id="week">Settimana</h2>
     <div id="list"></div>
-    <p class="foot">A cura di <a href="https://www.instagram.com/echo_agenda/" target="_blank" rel="noopener">ECHO – florence art agenda</a>. Organizzi un evento? Scrivimi <a href="mailto:echo.artagenda@gmail.com" style="text-decoration:underline">qui</a>. <a id="post" href="https://www.instagram.com/echo_agenda/" target="_blank" rel="noopener">Vedi il post della settimana</a></p>
+    <p class="foot">A cura di <a href="https://www.instagram.com/echo_agenda/" target="_blank" rel="noopener">ECHO – florence art agenda</a>. Organizzi un evento? Scrivimi <a href="mailto:echo.artagenda@gmail.com" style="text-decoration:underline">qui</a>.</p>
   </aside>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -225,7 +225,7 @@ function render(){
   etichette();
   document.getElementById('list').innerHTML = Object.keys(giorni).sort().map(d =>
     '<div class="day">'+new Date(d+'T00:00:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})+'</div>'+
-    giorni[d].map(e => '<button class="ev'+(e.s.k==='p'?' past':'')+'" data-i="'+e.i+'" type="button"><i class="d '+e.s.k+'"></i><span><b>'+esc(e.titolo)+'</b><small>'+esc(e.luogo)+' · '+esc(e.citta)+'</small><small>'+esc(e.tipo)+(e.persone?' · '+esc(e.persone):'')+'</small><span class="st '+e.s.k+'">'+esc(e.s.txt)+'</span></span></button>').join('')
+    giorni[d].map(e => '<button class="ev'+(e.s.k==='p'?' past':'')+'" data-i="'+e.i+'" type="button"><i class="d '+e.s.k+'"></i><span><b>'+esc(e.titolo)+'</b><small>'+esc(e.luogo)+' · '+esc(e.citta)+'</small><small>'+esc(e.tipo)+(e.persone?' · '+esc(e.persone):'')+'</small>'+(e.s.k==='p'?'':'<span class="st '+e.s.k+'">'+esc(e.s.txt)+'</span>')+'</span></button>').join('')
   ).join('');
   highlight();
 }
@@ -267,7 +267,6 @@ Promise.all([fetch('eventi-bozza.json?'+Date.now()).then(r => r.json()), fetch('
   dati = d; dati.spazi = sp.spazi || [];
   dati.eventi.forEach(e => { const s = dati.spazi.find(x => norm(x.luogo) === norm(e.luogo)); if (s) { e.lat = s.lat; e.lon = s.lon; } }); // la posizione precisa è quella dello spazio
   document.getElementById('week').textContent = 'Settimana '+d.settimana;
-  if (d.post) document.getElementById('post').href = d.post;
   render(); badge(true); setInterval(() => { render(); badge(vFi.classList.contains('on')); }, 60000);
 }).catch(() => { document.getElementById('list').textContent = 'Eventi non disponibili in questo momento.'; });
 }
