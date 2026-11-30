@@ -95,7 +95,7 @@ aside h2{font:400 26px/1.1 Shrikhand,Georgia,serif;color:var(--violet);margin:6p
 </header>
 <div class="wrap">
   <section class="mapbox">
-    <div class="views"><button id="vFi" class="on" type="button">Centro</button><button id="vTo" type="button">Toscana</button></div>
+    <div class="views"><button id="vFi" class="on" type="button">Firenze</button><button id="vTo" type="button">Toscana</button></div>
     <div style="position:relative"><button id="fuori" class="fuori" type="button" hidden></button>
     <div id="pIG" class="mini" hidden><button class="x" type="button" aria-label="Chiudi">×</button><div class="igwrap" id="scheda"></div><a class="apri" id="igLink" target="_blank" rel="noopener">Apri su Instagram →</a></div>
     <div id="pOSM" class="mini" hidden><button class="x" type="button" aria-label="Chiudi">×</button><div id="mini"></div><a class="apri" id="goLink" target="_blank" rel="noopener">Portami lì →</a></div>
@@ -105,7 +105,6 @@ aside h2{font:400 26px/1.1 Shrikhand,Georgia,serif;color:var(--violet);margin:6p
       <span><i class="d s"></i>Spazio d'arte</span>
       <span><i class="d y"></i>Evento in settimana</span>
       <span><i class="d g"></i>Oggi</span>
-      <span><i class="d r"></i>In corso adesso</span>
     </div>
   </section>
   <aside>
@@ -132,7 +131,7 @@ function stato(e, now){
   if (e.inizio){
     const a = toDate(e.data, e.inizio);
     const b = e.fine ? toDate(e.data, e.fine) : new Date(a.getTime()+DURATA_STD*60000);
-    if (now >= a && now < b) return {k:'r', txt:'In corso adesso'+(e.fine?' fino alle '+e.fine:'')};
+    if (now >= a && now < b) return {k:'g', txt:'Oggi alle '+e.inizio+(e.fine?'–'+e.fine:'')};
     if (now >= b) return {k:'p', txt:'Già passato'};
     if (sameDay(day, now)) return {k:'g', txt:'Oggi alle '+e.inizio};
     return {k:'y', txt:'Ore '+e.inizio+(e.fine?'–'+e.fine:'')};
@@ -250,7 +249,7 @@ document.getElementById('list').addEventListener('click', ev => {
 });
 const vFi = document.getElementById('vFi'), vTo = document.getElementById('vTo'), fuori = document.getElementById('fuori');
 const nFuori = () => dati ? dati.eventi.filter(e => stato(e, adesso()).k !== 'p' && !L.latLngBounds(FIRENZE).contains([e.lat,e.lon])).length : 0;
-function badge(show){ const n = nFuori(); fuori.hidden = !show || n === 0; fuori.textContent = '+' + n + (n === 1 ? ' evento' : ' eventi') + ' fuori dal centro →'; }
+function badge(show){ const n = nFuori(); fuori.hidden = !show || n === 0; fuori.textContent = '+' + n + (n === 1 ? ' evento' : ' eventi') + ' fuori Firenze →'; }
 vFi.onclick = () => { map.fitBounds(FIRENZE); vFi.classList.add('on'); vTo.classList.remove('on'); badge(true); };
 vTo.onclick = () => { map.fitBounds(L.latLngBounds(dati.eventi.concat(dati.spazi || []).map(e=>[e.lat,e.lon])).pad(0.15)); vTo.classList.add('on'); vFi.classList.remove('on'); badge(false); };
 fuori.onclick = () => vTo.onclick();
