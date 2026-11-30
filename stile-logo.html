@@ -144,7 +144,7 @@ function stato(e, now){
 
 const TOSCANA = [[42.25,9.6],[44.55,12.45]];
 const map = L.map('map', {scrollWheelZoom:false, minZoom:7, maxZoom:17, maxBounds:TOSCANA, maxBoundsViscosity:0.8, zoomSnap:0.25}).fitBounds(FIRENZE);
-map.attributionControl.setPrefix('Mappa illustrata ECHO');
+map.attributionControl.remove();
 map.createPane('base').style.zIndex = 300;
 const linee = L.layerGroup().addTo(map);
 const COL_G = ['#ff3b30','#ff8a1f','#19b36b','#00a8c6','#7a3fd1','#ff7ac0','#1e6bff']; // dom..sab
