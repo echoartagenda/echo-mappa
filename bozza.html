@@ -10,68 +10,72 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ECHO Mappa">
-<meta name="theme-color" content="#ffffd9">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="Gli eventi d'arte della settimana di ECHO – florence art agenda, sulla mappa.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Permanent+Marker&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;1,300&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
-:root{--violet:#6e457d;--cream:#fff9dc;--ink:#2a1c3d;--soft:#5b4d70;--line:#e8dfc0;
---yellow:#ffd60a;--green:#19b36b;--red:#ff3b30;--grey:#b9b6c2}
+:root{--violet:#6e457d;--ink:#1d211d;--soft:#6f736f;--hair:#d6d6d2;--line:#e9e9e6;--yellow:#ffd60a;--green:#19b36b;--red:#ff3b30;--grey:#b9b6c2}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 Quicksand,system-ui,sans-serif}
-header{padding:18px max(4vw,16px) 10px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
-h1{margin:0;line-height:0;align-self:center}
+body{margin:0;background:#fff;color:var(--ink);font:300 16px/1.25 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em}
+header{padding:24px max(4vw,16px) 14px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 24px}
+h1{margin:0;line-height:0}
 h1 img{display:block;width:clamp(96px,14vw,136px);height:auto}
-header p{margin:0;font-weight:600;color:var(--soft)}
-.wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;padding:8px max(4vw,16px) 24px;max-width:1400px}
-.mapbox{align-self:start;border:5px solid #141414;box-shadow:8px 8px 0 #141414;border-radius:20px;overflow:hidden;background:#fff;position:relative}
+header p{margin:0;font-size:clamp(20px,3vw,30px);line-height:.98;letter-spacing:-.045em;text-transform:uppercase}
+.wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:30px;padding:8px max(4vw,16px) 30px;max-width:1400px}
+.mapbox{align-self:start;border:1px solid var(--ink);overflow:hidden;background:#fff;position:relative}
 #map{height:min(72vh,680px);min-height:380px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 14px;font-size:14px;font-weight:600;border-top:2px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 12px;font-size:14px;border-top:1px solid var(--ink)}
 .legend span{display:inline-flex;align-items:center;gap:7px}
-.d{width:14px;height:14px;border-radius:50%;display:inline-block;border:2px solid var(--ink)}
-.y{background:var(--yellow)}.g{background:var(--green)}.r{background:var(--red)}.p,.s{background:#fffdf5;width:10px;height:10px;margin:2px}
-.views{position:absolute;top:10px;right:10px;z-index:500;display:flex;gap:6px}
-.views button{font:700 14px Quicksand,sans-serif;background:#fff;color:var(--violet);border:2px solid var(--violet);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
-.views button.on{background:var(--violet);color:#fff}
-.fuori{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:500;font:700 15px Quicksand,sans-serif;background:var(--violet);color:#fff;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);white-space:nowrap}
+.legend b{font-weight:400;text-transform:uppercase}
+.d{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid var(--ink);flex:none}
+.y{background:var(--yellow)}.g{background:var(--green)}.r{background:var(--red)}.p,.s{background:#fff;width:8px;height:8px;margin:2px}
+.views{position:absolute;top:10px;right:10px;z-index:500;display:flex}
+.views button{font:300 15px/1 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em;text-transform:uppercase;background:#fff;color:var(--ink);border:1px solid var(--ink);border-radius:0;padding:8px 14px;min-height:40px;cursor:pointer}
+.views button+button{border-left:0}
+.views button.on{background:var(--ink);color:#fff}
+.fuori{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:500;font:300 15px/1 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em;text-transform:uppercase;background:var(--ink);color:#fff;border:0;border-radius:0;padding:10px 16px;min-height:44px;cursor:pointer;white-space:nowrap}
 .fuori[hidden]{display:none}
-aside h2{font:400 26px/1.1 Shrikhand,Georgia,serif;color:var(--violet);margin:6px 0 2px}
-.day{font-weight:700;color:var(--soft);margin:14px 0 6px;text-transform:capitalize}
-.ev{all:unset;box-sizing:border-box;display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;width:100%;background:#fff;border:2px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:8px;cursor:pointer}
-.ev:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
-.ev.sel{border-color:var(--violet)}
-.ev .d{margin-top:3px}
-.ev b{display:block}
-.ev small{display:block;color:var(--soft);font-size:14px}
-.st{font-size:13px;font-weight:700;margin-top:3px}
-.st.r{color:var(--red);background:none}.st.g{color:var(--green);background:none}.st.y,.st.p{color:var(--soft);background:none}
-.ev.past{opacity:.6}
-.ev a{color:var(--violet);font-weight:700;font-size:14px}
-.foot{font-size:14px;color:var(--soft);margin-top:10px}
-.foot a{color:var(--violet);font-weight:700}
+aside{border-left:1px solid var(--ink);padding-left:24px}
+aside h2{font:300 clamp(36px,5vw,58px)/.92 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.055em;margin:0 0 4px;color:var(--ink)}
+.day{font-size:14px;text-transform:uppercase;color:var(--soft);margin:26px 0 6px}
+.ev{all:unset;box-sizing:border-box;display:block;width:100%;padding:13px 0 14px;border-top:1px solid var(--hair);cursor:pointer}
+.day+.ev{border-top-color:var(--ink)}
+.ev:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.ev .lu{display:block;font-weight:300;font-size:clamp(23px,2.5vw,31px);line-height:.96;letter-spacing:-.05em;text-transform:uppercase}
+.ev.sel .lu{color:var(--violet)}
+.ev .ci{display:block;font-size:14px;color:var(--soft);margin-top:3px}
+.ev em{display:block;font-style:italic;text-transform:uppercase;margin-top:9px;line-height:1.12}
+.ev .pe{display:block;text-transform:uppercase;line-height:1.12}
+.ev .q{display:flex;align-items:center;gap:7px;line-height:1.12}
+.ev.past{opacity:.45}
+.foot{font-size:14px;color:var(--soft);margin-top:20px;border-top:1px solid var(--ink);padding-top:10px}
+.foot a{color:var(--ink)}
 /* marker */
-.leaflet-container{background:#1e6bff}
-.mini{position:absolute;top:10px;z-index:1100;width:calc(50% - 15px);height:min(64%,360px);background:#fffdf5;border:4px solid #141414;border-radius:14px;box-shadow:5px 5px 0 #141414;overflow:hidden}
+.leaflet-container{background:#1e6bff;font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif}
+.mini{position:absolute;top:10px;z-index:1100;width:calc(50% - 15px);height:min(64%,360px);background:#fff;border:1px solid var(--ink);overflow:hidden}
 .mini[hidden]{display:none}
 #mini{background:#e9e6dc}
 #pIG{left:10px}#pOSM{right:10px}
-.mini .x{position:absolute;top:5px;right:5px;z-index:900;width:34px;height:34px;border-radius:50%;border:3px solid #141414;background:#ffd60a;font:700 20px/1 Quicksand,sans-serif;cursor:pointer}
+.mini .x{position:absolute;top:0;right:0;z-index:900;width:34px;height:34px;border:0;border-left:1px solid var(--ink);border-bottom:1px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:300 22px/1 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer}
 .igwrap,#mini{position:absolute;inset:0 0 36px 0;overflow:hidden}
-#scheda{display:flex;flex-direction:column;overflow:auto;color:#141414}
-.sk-st{padding:9px 46px 9px 12px;font:700 13px Quicksand,sans-serif;border-bottom:3px solid #141414}
-.sk-b{padding:10px 12px 4px;display:flex;flex-direction:column;gap:5px}
-.sk-l{font:400 21px/1.05 Shrikhand,Georgia,serif;text-transform:uppercase}
-.sk-c{font:600 12px Quicksand,sans-serif;color:#5b4d70}
-.sk-t{font:700 15px/1.2 Quicksand,sans-serif;font-style:italic;text-transform:uppercase;margin-top:4px}
-.sk-p{font:600 13px/1.25 Quicksand,sans-serif}
-.sk-q{font:700 13px/1.25 Quicksand,sans-serif;text-transform:capitalize}
-.sk-e{margin-top:auto;padding:2px 12px 6px;font:400 19px Shrikhand,Georgia,serif;color:#6e457d}
-.apri{position:absolute;left:0;right:0;bottom:0;height:36px;display:flex;align-items:center;justify-content:center;background:#141414;color:#fffdf5;font:700 14px Quicksand,sans-serif;text-decoration:none}
-.num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#141414;color:#fffdf5;font:700 13px Quicksand,sans-serif;font-style:normal;margin-right:5px;border:2px solid #fffdf5}
+#scheda{display:flex;flex-direction:column;overflow:auto;color:var(--ink)}
+.sk-st{padding:9px 44px 9px 12px;font:400 13px/1.2 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:uppercase;border-bottom:1px solid var(--ink);min-height:34px}
+.sk-b{padding:12px 12px 4px;display:flex;flex-direction:column;gap:0}
+.sk-l{font:300 25px/.96 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.05em;text-transform:uppercase}
+.sk-c{font-size:13px;color:var(--soft);margin-top:3px}
+.sk-t{font-style:italic;text-transform:uppercase;margin-top:10px;line-height:1.12}
+.sk-p{text-transform:uppercase;line-height:1.12}
+.sk-q{line-height:1.12}
+.sk-q::first-letter{text-transform:uppercase}
+.sk-e{margin-top:auto;padding:10px 12px 8px;line-height:0}
+.sk-e img{width:64px;height:auto}
+.apri{position:absolute;left:0;right:0;bottom:0;height:36px;display:flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;font:300 14px/1 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:uppercase;text-decoration:none}
+.num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#141414;color:#fff;font:400 13px/1 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;font-style:normal;letter-spacing:0;margin-right:5px;border:2px solid #fff}
 .ln{display:inline-block;width:26px;height:8px;border-radius:4px;border:2px solid #141414}
 #giorni b{margin-right:4px}
-.fermata{font:700 13px Quicksand,sans-serif;color:#141414;background:#fffdf5;border:2px solid #141414;border-radius:8px;padding:1px 7px;box-shadow:none;white-space:nowrap}
+.fermata{font:400 13px/1.2 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.01em;color:#141414;background:#fff;border:1px solid #141414;border-radius:0;padding:1px 6px;box-shadow:none;white-space:nowrap}
 .fermata::before{display:none}
 .nolab .fermata{display:none}
 .sp{width:14px;height:14px;border-radius:50%;background:#fffdf5;border:3px solid #141414}
@@ -83,9 +87,11 @@ aside h2{font:400 26px/1.1 Shrikhand,Georgia,serif;color:var(--violet);margin:6p
 @keyframes pulse{0%{transform:scale(.7);opacity:.9}100%{transform:scale(2.6);opacity:0}}
 @keyframes blink{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.mk .pulse,.mk.blink i{animation:none}}
-.leaflet-popup-content{font:15px/1.4 Quicksand,sans-serif;color:var(--ink)}
-.leaflet-popup-content b{font-size:16px}
-@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}#map{height:58vh}}
+.leaflet-popup-content-wrapper{border-radius:0;box-shadow:none;border:1px solid var(--ink)}
+.leaflet-popup-content{font:300 15px/1.3 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.leaflet-popup-content b{font-weight:400;font-size:17px;text-transform:uppercase;letter-spacing:-.03em}
+.leaflet-popup-content a{color:var(--ink)}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:22px}#map{height:58vh}aside{padding-left:16px}}
 </style>
 </head>
 <body>
@@ -225,7 +231,7 @@ function render(){
   etichette();
   document.getElementById('list').innerHTML = Object.keys(giorni).sort().map(d =>
     '<div class="day">'+new Date(d+'T00:00:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})+'</div>'+
-    giorni[d].map(e => '<button class="ev'+(e.s.k==='p'?' past':'')+'" data-i="'+e.i+'" type="button"><i class="d '+e.s.k+'"></i><span><b>'+esc(e.titolo)+'</b><small>'+esc(e.luogo)+' · '+esc(e.citta)+'</small><small>'+esc(e.tipo)+(e.persone?' · '+esc(e.persone):'')+'</small>'+(e.s.k==='p'?'':'<span class="st '+e.s.k+'">'+esc(e.s.txt)+'</span>')+'</span></button>').join('')
+    giorni[d].map(e => '<button class="ev'+(e.s.k==='p'?' past':'')+'" data-i="'+e.i+'" type="button"><span class="lu">'+esc(e.luogo)+'</span><span class="ci">'+esc(e.citta)+'</span><em>'+esc(e.titolo)+'</em>'+(e.persone?'<span class="pe">'+esc(e.persone)+'</span>':'')+'<span class="q">'+esc(e.tipo)+(e.inizio?' H'+esc(e.inizio)+(e.fine?'–'+esc(e.fine):''):'')+(e.s.k==='g'?' · oggi <i class="d g"></i>':'')+'</span></button>').join('')
   ).join('');
   highlight();
 }
@@ -235,7 +241,7 @@ function apri(e){ // due mini schermate: il post Instagram e la mappa vera ingra
   const ig = document.getElementById('pIG'), os = document.getElementById('pOSM'); ig.hidden = os.hidden = false;
   const id = (dati.post.match(/\/p\/([^\/]+)/) || [])[1];
   const st = e.s || stato(e, adesso()), gg = new Date(e.data+'T00:00:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
-  document.getElementById('scheda').innerHTML = '<div class="sk-st" style="background:'+col[st.k]+'">'+esc(st.txt)+'</div><div class="sk-b"><div class="sk-l">'+esc(e.luogo)+'</div><div class="sk-c">'+esc(e.citta)+'</div><div class="sk-t">'+esc(e.titolo)+'</div>'+(e.persone ? '<div class="sk-p">'+esc(e.persone)+'</div>' : '')+'<div class="sk-q">'+esc(e.tipo)+' · '+esc(gg)+(e.inizio ? ' · ore '+esc(e.inizio)+(e.fine ? '–'+esc(e.fine) : '') : '')+'</div></div><div class="sk-e">ECHO</div>';
+  document.getElementById('scheda').innerHTML = '<div class="sk-st" style="background:'+col[st.k]+'">'+esc(st.txt)+'</div><div class="sk-b"><div class="sk-l">'+esc(e.luogo)+'</div><div class="sk-c">'+esc(e.citta)+'</div><div class="sk-t">'+esc(e.titolo)+'</div>'+(e.persone ? '<div class="sk-p">'+esc(e.persone)+'</div>' : '')+'<div class="sk-q">'+esc(e.tipo)+' '+esc(gg)+(e.inizio ? ' H'+esc(e.inizio)+(e.fine ? '–'+esc(e.fine) : '') : '')+'</div></div><div class="sk-e"><img src="logo.svg" alt="ECHO"></div>';
   document.getElementById('igLink').href = 'https://www.instagram.com/p/'+id+'/?img_index='+(e.slide || 1);
   document.getElementById('goLink').href = gmaps(e);
   if (!miniMap){ miniMap = L.map('mini', {zoomControl:false}); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'&copy; OpenStreetMap'}).addTo(miniMap); miniMap.attributionControl.setPrefix(''); }
