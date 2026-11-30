@@ -1,0 +1,88 @@
+{
+ "spazi": [
+  {
+   "luogo": "Museo Stefano Bardini",
+   "citta": "Firenze",
+   "lat": 43.7652,
+   "lon": 11.2591
+  },
+  {
+   "luogo": "Galleria Schema Polis",
+   "citta": "Carmignano (PO)",
+   "lat": 43.8097,
+   "lon": 11.0137
+  },
+  {
+   "luogo": "Magazzini Generali",
+   "citta": "Livorno",
+   "lat": 43.556,
+   "lon": 10.307
+  },
+  {
+   "luogo": "Accademia di Belle Arti di Firenze",
+   "citta": "Firenze",
+   "lat": 43.7766,
+   "lon": 11.2589
+  },
+  {
+   "luogo": "Villa Romana",
+   "citta": "Firenze",
+   "lat": 43.7556,
+   "lon": 11.2422
+  },
+  {
+   "luogo": "Palazzo delle Papesse",
+   "citta": "Siena",
+   "lat": 43.3178,
+   "lon": 11.3306
+  },
+  {
+   "luogo": "Spazio CU.RA",
+   "citta": "Poppi (AR)",
+   "lat": 43.7212,
+   "lon": 11.7628
+  },
+  {
+   "luogo": "Rifugio Digitale",
+   "citta": "Firenze",
+   "lat": 43.7637,
+   "lon": 11.265
+  },
+  {
+   "luogo": "Studi d'artista – Prato e Cantagallo",
+   "citta": "Prato",
+   "lat": 43.8805,
+   "lon": 11.0965
+  },
+  {
+   "luogo": "Open Studio Italo Bolano",
+   "citta": "Prato",
+   "lat": 43.883,
+   "lon": 11.092
+  },
+  {
+   "luogo": "ONDO",
+   "citta": "Pistoia",
+   "lat": 43.927,
+   "lon": 10.913
+  },
+  {
+   "luogo": "Palazzo Buontalenti",
+   "citta": "Pistoia",
+   "lat": 43.9322,
+   "lon": 10.917
+  },
+  {
+   "luogo": "Galleria FuoriCampo",
+   "citta": "Siena",
+   "lat": 43.3205,
+   "lon": 11.3305
+  },
+  {
+   "luogo": "ME Vannucci",
+   "citta": "Pistoia",
+   "lat": 43.929,
+   "lon": 10.902
+  }
+ ]
+}
