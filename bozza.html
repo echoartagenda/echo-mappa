@@ -170,7 +170,16 @@ const norm = t => String(t||'').toLowerCase().normalize('NFD').replace(/[^a-z0-9
 const haSpazio = e => (dati.spazi || []).some(sp => norm(sp.luogo) === norm(e.luogo));
 const stesso = (e,sp) => norm(e.luogo) === norm(sp.luogo) || (!haSpazio(e) && Math.abs(e.lat-sp.lat) < 0.0004 && Math.abs(e.lon-sp.lon) < 0.0005);
 const iconSpazio = L.divIcon({className:'', iconSize:[14,14], iconAnchor:[7,7], html:'<div class="sp"></div>'});
-function gmaps(e){ return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.luogo+', '+e.citta); }
+// L'Arno disegnato è schematico: [longitudine, latitudine vera del fiume, scarto del disegno]. Vicino al fiume i pallini seguono il disegno, così restano sulla riva giusta.
+const ARNO = [[11.196,43.78993,-0.00592],[11.2,43.78842,-0.00441],[11.204,43.78647,-0.00246],[11.208,43.78468,-0.00067],[11.212,43.78275,-0.00057],[11.216,43.78098,-0.00127],[11.22,43.77927,-0.00066],[11.224,43.77795,-0.00043],[11.228,43.7767,-0.00028],[11.232,43.77549,-0.00017],[11.236,43.77442,-0.00028],[11.24,43.77309,-0.0004],[11.244,43.77157,-0.00033],[11.248,43.77004,-0.00027],[11.252,43.76841,-0.00011],[11.256,43.76691,-0.00004],[11.26,43.76611,-0.00066],[11.264,43.76589,-0.00185],[11.268,43.76519,-0.00249],[11.272,43.76462,-0.00293],[11.276,43.76459,-0.0034],[11.28,43.76465,-0.00346],[11.284,43.76518,-0.00399],[11.288,43.76572,-0.0051],[11.292,43.7662,-0.00701],[11.296,43.76557,-0.00638],[11.3,43.76441,-0.00522],[11.304,43.76353,-0.00434],[11.308,43.76293,-0.00374],[11.312,43.76231,-0.00312]];
+function vis(e){
+  const la = e.lat, lo = e.lon, n = ARNO.length;
+  if (lo <= ARNO[0][0] || lo >= ARNO[n-1][0] || la < 43.747 || la > 43.792) return [la, lo];
+  let i = 1; while (i < n-1 && ARNO[i][0] < lo) i++;
+  const a = ARNO[i-1], b = ARNO[i], f = (lo-a[0])/(b[0]-a[0]), fiume = a[1]+f*(b[1]-a[1]), scarto = Math.max(-0.0055, a[2]+f*(b[2]-a[2])), d = (la-fiume)/0.006;
+  return [la+scarto*Math.exp(-d*d), lo];
+}
+function gmaps(e){ return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.luogo+', '+(e.indirizzo ? e.indirizzo+', ' : '')+e.citta); }
 
 function render(){
   const now = adesso();
@@ -180,7 +189,7 @@ function render(){
   const rank = {r:0,g:1,y:2,p:3}, perLuogo = {};
   ev.filter(e => e.s.k !== 'p').forEach(e => { const key = e.lat+','+e.lon; if (!perLuogo[key] || rank[e.s.k] < rank[perLuogo[key].s.k]) perLuogo[key] = e; });
   Object.values(perLuogo).sort((a,b)=>rank[b.s.k]-rank[a.s.k]).forEach(e => {
-    const m = L.marker([e.lat,e.lon], {icon: icon(e.s.k), title: e.luogo, zIndexOffset: (3-rank[e.s.k])*100}).addTo(map)
+    const m = L.marker(vis(e), {icon: icon(e.s.k), title: e.luogo, zIndexOffset: (3-rank[e.s.k])*100}).addTo(map)
       .bindPopup('<b>'+esc(e.luogo)+'</b><br>'+esc(e.citta)+'<br>'+esc(e.titolo)+'<br><span style="font-weight:700">'+esc(e.s.txt)+'</span><br><a href="'+gmaps(e)+'" target="_blank" rel="noopener">Portami lì →</a>');
     m.bindTooltip(esc(e.luogo), {permanent:true, direction:'right', offset:[16,0], className:'fermata'});
     m.on('click', () => { sel = e.i; highlight(); apri(e); });
@@ -189,8 +198,8 @@ function render(){
   // tutti gli spazi: pallino piccolo finché non hanno un evento in programma nella settimana
   const accesi = Object.values(perLuogo);
   (dati.spazi || []).filter(sp => !accesi.some(e => stesso(e, sp))).forEach(sp => {
-    const m = L.marker([sp.lat,sp.lon], {icon: iconSpazio, title: sp.luogo, zIndexOffset: -200}).addTo(map)
-      .bindPopup('<b>'+esc(sp.luogo)+'</b><br>'+esc(sp.citta)+'<br><span style="font-weight:700">Nessun evento in programma questa settimana</span><br><a href="'+gmaps(sp)+'" target="_blank" rel="noopener">Portami lì →</a>');
+    const m = L.marker(vis(sp), {icon: iconSpazio, title: sp.luogo, zIndexOffset: -200}).addTo(map)
+      .bindPopup('<b>'+esc(sp.luogo)+'</b><br>'+(sp.indirizzo ? esc(sp.indirizzo)+', ' : '')+esc(sp.citta)+'<br><span style="font-weight:700">Nessun evento in programma questa settimana</span><br><a href="'+gmaps(sp)+'" target="_blank" rel="noopener">Portami lì →</a>');
     m.bindTooltip(esc(sp.luogo), {direction:'top', offset:[0,-8], className:'fermata'});
     markers.push(m);
   });
@@ -207,9 +216,9 @@ function render(){
     const g = new Date(giorno+'T00:00:00'), oggi = sameDay(g, now), tappe = [];
     attivi(giorno).sort((a,b) => (a.inizio||'99').localeCompare(b.inizio||'99')).forEach(e => { if (!tappe.some(t => t.lat===e.lat && t.lon===e.lon)) tappe.push(e); });
     let pts = [];
-    for (let i = 0; i < tappe.length-1; i++) pts = pts.concat(otto(tappe[i], tappe[i+1], i % 2 === 0));
+    for (let i = 0; i < tappe.length-1; i++) pts = pts.concat(otto(...[tappe[i], tappe[i+1]].map(t => { const v = vis(t); return {lat:v[0], lon:v[1]}; }), i % 2 === 0));
     if (pts.length) { L.polyline(pts, {color:'#141414', weight:15, lineJoin:'round', interactive:false}).addTo(linee); L.polyline(pts, {color:'#b98cff', weight:9, lineJoin:'round', interactive:false}).addTo(linee); }
-    tappe.forEach((e,i) => L.marker([e.lat,e.lon], {icon: L.divIcon({className:'', iconSize:[22,22], iconAnchor:[-4,32], html:'<i class="num">'+(i+1)+'</i>'}), interactive:false, zIndexOffset:1000}).addTo(linee));
+    tappe.forEach((e,i) => L.marker(vis(e), {icon: L.divIcon({className:'', iconSize:[22,22], iconAnchor:[-4,32], html:'<i class="num">'+(i+1)+'</i>'}), interactive:false, zIndexOffset:1000}).addTo(linee));
     txt = '<b>'+(oggi ? 'Percorso di oggi' : 'Prossimo percorso: '+g.toLocaleDateString('it-IT',{weekday:'long',day:'numeric'}))+'</b>'+tappe.map((e,i) => '<span><i class="num">'+(i+1)+'</i>'+esc(e.luogo)+(e.inizio ? ' · '+e.inizio : '')+'</span>').join('');
   }
   document.getElementById('giorni').innerHTML = txt;
@@ -256,6 +265,7 @@ fuori.onclick = () => vTo.onclick();
 
 Promise.all([fetch('eventi-bozza.json?'+Date.now()).then(r => r.json()), fetch('spazi.json?'+Date.now()).then(r => r.json()).catch(() => ({spazi:[]}))]).then(([d, sp]) => {
   dati = d; dati.spazi = sp.spazi || [];
+  dati.eventi.forEach(e => { const s = dati.spazi.find(x => norm(x.luogo) === norm(e.luogo)); if (s) { e.lat = s.lat; e.lon = s.lon; } }); // la posizione precisa è quella dello spazio
   document.getElementById('week').textContent = 'Settimana '+d.settimana;
   if (d.post) document.getElementById('post').href = d.post;
   render(); badge(true); setInterval(() => { render(); badge(vFi.classList.contains('on')); }, 60000);
