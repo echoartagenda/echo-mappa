@@ -190,6 +190,8 @@ function gmaps(e){ return 'https://www.google.com/maps/search/?api=1&query='+enc
 
 const giornoLungo = d => new Date(d+'T00:00:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
 const quando = e => { const s = e.s || stato(e, adesso()); return s.k === 'g' ? s.txt : giornoLungo(e.data); }; // "Oggi…" solo per gli eventi di oggi, altrimenti la data
+const giornoMese = d => new Date(d+'T00:00:00').toLocaleDateString('it-IT',{day:'numeric',month:'long'});
+const periodo = e => giornoMese(e.data)+' – '+giornoMese(e.fino); // una mostra che apre in settimana: solo le date di inizio e fine
 function inCorso(sp, now){ // le mostre in corso nello spazio (spazi.json), finché non scadono
   const m = (sp.mostre || []).filter(x => (!x.dal || now >= new Date(x.dal+'T00:00:00')) && (!x.fino || now <= new Date(x.fino+'T23:59:59')));
   if (!m.length) return '';
@@ -249,7 +251,7 @@ function apri(e){ // due mini schermate: il post Instagram e la mappa vera ingra
   const ig = document.getElementById('pIG'), os = document.getElementById('pOSM'); ig.hidden = os.hidden = false;
   const id = (dati.post.match(/\/p\/([^\/]+)/) || [])[1];
   const st = e.s || stato(e, adesso()), gg = new Date(e.data+'T00:00:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
-  document.getElementById('scheda').innerHTML = '<div class="sk-st" style="background:'+col[st.k]+'">'+esc(st.k === 'g' ? st.txt : gg)+'</div><div class="sk-b"><div class="sk-l">'+esc(e.luogo)+'</div><div class="sk-c">'+esc(e.citta)+'</div><div class="sk-t">'+esc(e.titolo)+'</div>'+(e.persone ? '<div class="sk-p">'+esc(e.persone)+'</div>' : '')+'<div class="sk-q">'+esc(e.tipo)+' '+esc(gg)+(e.inizio ? ' H'+esc(e.inizio)+(e.fine ? '–'+esc(e.fine) : '') : '')+'</div></div><div class="sk-e"><img src="logo.svg" alt="ECHO"></div>';
+  document.getElementById('scheda').innerHTML = '<div class="sk-st" style="background:'+col[st.k]+'">'+esc(st.k === 'g' ? st.txt : gg)+'</div><div class="sk-b"><div class="sk-l">'+esc(e.luogo)+'</div><div class="sk-c">'+esc(e.citta)+'</div><div class="sk-t">'+esc(e.titolo)+'</div>'+(e.persone ? '<div class="sk-p">'+esc(e.persone)+'</div>' : '')+'<div class="sk-q">'+(e.fino ? esc(periodo(e)) : esc(e.tipo)+' '+esc(gg)+(e.inizio ? ' H'+esc(e.inizio)+(e.fine ? '–'+esc(e.fine) : '') : ''))+'</div></div><div class="sk-e"><img src="logo.svg" alt="ECHO"></div>';
   document.getElementById('igLink').href = 'https://www.instagram.com/p/'+id+'/?img_index='+(e.slide || 1);
   document.getElementById('goLink').href = gmaps(e);
   if (!miniMap){ miniMap = L.map('mini', {zoomControl:false}); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'&copy; OpenStreetMap'}).addTo(miniMap); miniMap.attributionControl.setPrefix(''); }
