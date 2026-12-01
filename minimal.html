@@ -92,12 +92,13 @@ aside h2{font:300 clamp(36px,5vw,58px)/.92 "Inter Tight","Helvetica Neue",Helvet
 .leaflet-popup-content b{font-weight:400;font-size:17px;text-transform:uppercase;letter-spacing:-.03em}
 .leaflet-popup-content a{color:var(--ink)}
 @media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:22px}#map{height:58vh}aside{padding-left:16px}}
+.ic{display:block;margin-top:6px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
+.im{display:block;margin:2px 0 6px;line-height:1.25}.im b{font-weight:700;text-transform:uppercase}.if{opacity:.6}
 </style>
 </head>
 <body>
 <header>
   <h1><img src="logo.svg" width="1032" height="560" alt="ECHO – florence art agenda"></h1>
-  <p id="sub">Gli eventi d'arte della settimana</p>
 </header>
 <div class="wrap">
   <section class="mapbox">
@@ -187,6 +188,13 @@ function vis(e){
 }
 function gmaps(e){ return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.luogo+', '+(e.indirizzo ? e.indirizzo+', ' : '')+e.citta); }
 
+const giornoLungo = d => new Date(d+'T00:00:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+const quando = e => { const s = e.s || stato(e, adesso()); return s.k === 'g' ? s.txt : giornoLungo(e.data); }; // "Oggi…" solo per gli eventi di oggi, altrimenti la data
+function inCorso(sp, now){ // le mostre in corso nello spazio (spazi.json), finché non scadono
+  const m = (sp.mostre || []).filter(x => (!x.dal || now >= new Date(x.dal+'T00:00:00')) && (!x.fino || now <= new Date(x.fino+'T23:59:59')));
+  if (!m.length) return '';
+  return '<span class="ic">In corso</span>'+m.map(x => '<span class="im"><b>'+esc(x.titolo)+'</b>'+(x.persone ? '<br>'+esc(x.persone) : '')+(x.fino ? '<br><span class="if">fino al '+new Date(x.fino+'T00:00:00').toLocaleDateString('it-IT',{day:'numeric',month:'long'})+'</span>' : '')+'</span>').join('');
+}
 function render(){
   const now = adesso();
   markers.forEach(m => m.remove()); markers = [];
@@ -196,7 +204,7 @@ function render(){
   ev.filter(e => e.s.k !== 'p').forEach(e => { const key = e.lat+','+e.lon; if (!perLuogo[key] || rank[e.s.k] < rank[perLuogo[key].s.k]) perLuogo[key] = e; });
   Object.values(perLuogo).sort((a,b)=>rank[b.s.k]-rank[a.s.k]).forEach(e => {
     const m = L.marker(vis(e), {icon: icon(e.s.k), title: e.luogo, zIndexOffset: (3-rank[e.s.k])*100}).addTo(map)
-      .bindPopup('<b>'+esc(e.luogo)+'</b><br>'+esc(e.citta)+'<br>'+esc(e.titolo)+'<br><span style="font-weight:700">'+esc(e.s.txt)+'</span><br><a href="'+gmaps(e)+'" target="_blank" rel="noopener">Portami lì →</a>');
+      .bindPopup('<b>'+esc(e.luogo)+'</b><br>'+esc(e.citta)+'<br>'+esc(e.titolo)+'<br><span style="font-weight:700">'+esc(quando(e))+'</span><br><a href="'+gmaps(e)+'" target="_blank" rel="noopener">Portami lì →</a>');
     m.bindTooltip(esc(e.luogo), {permanent:true, direction:'right', offset:[16,0], className:'fermata'});
     m.on('click', () => { sel = e.i; highlight(); apri(e); });
     markers.push(m);
@@ -205,7 +213,7 @@ function render(){
   const accesi = Object.values(perLuogo);
   (dati.spazi || []).filter(sp => !accesi.some(e => stesso(e, sp))).forEach(sp => {
     const m = L.marker(vis(sp), {icon: iconSpazio, title: sp.luogo, zIndexOffset: -200}).addTo(map)
-      .bindPopup('<b>'+esc(sp.luogo)+'</b><br>'+(sp.indirizzo ? esc(sp.indirizzo)+', ' : '')+esc(sp.citta)+'<br><span style="font-weight:700">Nessun evento in programma questa settimana</span><br><a href="'+gmaps(sp)+'" target="_blank" rel="noopener">Portami lì →</a>');
+      .bindPopup('<b>'+esc(sp.luogo)+'</b><br>'+(sp.indirizzo ? esc(sp.indirizzo)+', ' : '')+esc(sp.citta)+'<br>'+inCorso(sp, now)+'<a href="'+gmaps(sp)+'" target="_blank" rel="noopener">Portami lì →</a>');
     m.bindTooltip(esc(sp.luogo), {direction:'top', offset:[0,-8], className:'fermata'});
     markers.push(m);
   });
@@ -241,7 +249,7 @@ function apri(e){ // due mini schermate: il post Instagram e la mappa vera ingra
   const ig = document.getElementById('pIG'), os = document.getElementById('pOSM'); ig.hidden = os.hidden = false;
   const id = (dati.post.match(/\/p\/([^\/]+)/) || [])[1];
   const st = e.s || stato(e, adesso()), gg = new Date(e.data+'T00:00:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
-  document.getElementById('scheda').innerHTML = '<div class="sk-st" style="background:'+col[st.k]+'">'+esc(st.txt)+'</div><div class="sk-b"><div class="sk-l">'+esc(e.luogo)+'</div><div class="sk-c">'+esc(e.citta)+'</div><div class="sk-t">'+esc(e.titolo)+'</div>'+(e.persone ? '<div class="sk-p">'+esc(e.persone)+'</div>' : '')+'<div class="sk-q">'+esc(e.tipo)+' '+esc(gg)+(e.inizio ? ' H'+esc(e.inizio)+(e.fine ? '–'+esc(e.fine) : '') : '')+'</div></div><div class="sk-e"><img src="logo.svg" alt="ECHO"></div>';
+  document.getElementById('scheda').innerHTML = '<div class="sk-st" style="background:'+col[st.k]+'">'+esc(st.k === 'g' ? st.txt : gg)+'</div><div class="sk-b"><div class="sk-l">'+esc(e.luogo)+'</div><div class="sk-c">'+esc(e.citta)+'</div><div class="sk-t">'+esc(e.titolo)+'</div>'+(e.persone ? '<div class="sk-p">'+esc(e.persone)+'</div>' : '')+'<div class="sk-q">'+esc(e.tipo)+' '+esc(gg)+(e.inizio ? ' H'+esc(e.inizio)+(e.fine ? '–'+esc(e.fine) : '') : '')+'</div></div><div class="sk-e"><img src="logo.svg" alt="ECHO"></div>';
   document.getElementById('igLink').href = 'https://www.instagram.com/p/'+id+'/?img_index='+(e.slide || 1);
   document.getElementById('goLink').href = gmaps(e);
   if (!miniMap){ miniMap = L.map('mini', {zoomControl:false}); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'&copy; OpenStreetMap'}).addTo(miniMap); miniMap.attributionControl.setPrefix(''); }
