@@ -2,7 +2,7 @@
  "name": "ECHO Mappa",
  "short_name": "ECHO Mappa",
  "description": "Gli eventi d'arte della settimana a Firenze e in Toscana",
- "start_url": "./bozza.html",
+ "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
