@@ -1,1 +1,708 @@
-{"spazi":[{"luogo":"Accademia di Belle Arti di Firenze","citta":"Firenze","indirizzo":"Via Ricasoli 66","lat":43.77705,"lon":11.25947},{"luogo":"Villa Romana","citta":"Firenze","indirizzo":"Via Senese 68","lat":43.75407,"lon":11.23917},{"luogo":"Rifugio Digitale","citta":"Firenze","indirizzo":"Via della Fornace 41","lat":43.76403,"lon":11.26867,"mostre":[{"titolo":"Maggie's Centre: The Therapeutic Power of Architecture","fino":"2027-01-09"}]},{"luogo":"Galleria Il Ponte","citta":"Firenze","indirizzo":"Via di Mezzo 42/b","lat":43.77232,"lon":11.26351},{"luogo":"B.east Gallery","citta":"Firenze","indirizzo":"Via di Mezzo 40/A","lat":43.7723,"lon":11.26376},{"luogo":"Galleria Poggiali","citta":"Firenze","indirizzo":"Via della Scala 35/a","lat":43.77433,"lon":11.24716,"mostre":[{"titolo":"Enzo Cucchi vs Canemorto / Canemorto vs Enzo Cucchi","persone":"Enzo Cucchi, Canemorto","fino":"2027-02-27"}]},{"luogo":"Frittelli Arte Contemporanea","citta":"Firenze","indirizzo":"Via Val di Marina 15","lat":43.79715,"lon":11.21756,"mostre":[{"titolo":"Paolo Masi 93","persone":"Paolo Masi","fino":"2026-12-18"}]},{"luogo":"Aria Art Gallery","citta":"Firenze","indirizzo":"Borgo Santi Apostoli 40r","lat":43.76938,"lon":11.25251,"mostre":[{"titolo":"Crossing the Ascent: The Weight of Light","persone":"Hala Al Khalifa, a cura di Mohamed Ogbi","fino":"2026-12-12"}]},{"luogo":"Fondazione Il Bisonte","citta":"Firenze","indirizzo":"Via di San Niccolò 24r","lat":43.76432,"lon":11.26259},{"luogo":"Tornabuoni Arte","citta":"Firenze","indirizzo":"Lungarno Benvenuto Cellini 3","lat":43.7642,"lon":11.26958},{"luogo":"Street Levels Gallery","citta":"Firenze","indirizzo":"Via Palazzuolo 74AR","lat":43.77362,"lon":11.24692},{"luogo":"LdM Gallery","citta":"Firenze","indirizzo":"Via de' Pucci 4","lat":43.77445,"lon":11.25745,"mostre":[{"titolo":"Symbiosis – Shaping Nature","persone":"a cura di Špela Zidar","dal":"2026-11-19","fino":"2026-12-03"}]},{"luogo":"Galleria La Fonderia","citta":"Firenze","indirizzo":"Via della Fonderia 42R","lat":43.7736,"lon":11.23482,"mostre":[{"titolo":"Altrove","persone":"Roberto Ghezzi","dal":"2026-11-07","fino":"2027-01-16"}]},{"luogo":"Bunker Galleria","citta":"Firenze","indirizzo":"Via San Gallo 108R","lat":43.78194,"lon":11.26036},{"luogo":"SRISA Gallery","citta":"Firenze","indirizzo":"Via San Gallo 53r","lat":43.77892,"lon":11.25744},{"luogo":"Spazio Sassetti","citta":"Firenze","indirizzo":"Via dei Sassetti 1","lat":43.77079,"lon":11.2527},{"luogo":"Crumb Gallery","citta":"Firenze","indirizzo":"Via San Gallo 191/r","lat":43.78312,"lon":11.26122},{"luogo":"Spazio Marameo","citta":"Firenze","indirizzo":"Borgo Santi Apostoli 8","lat":43.76929,"lon":11.25273},{"luogo":"Galleria Alessandro Bagnai","citta":"Firenze","indirizzo":"Via Maggio 19/21r","lat":43.76639,"lon":11.24889},{"luogo":"Galleria Antonella Villanova","citta":"Firenze","indirizzo":"Via Maggio 19/21r","lat":43.76639,"lon":11.24889},{"luogo":"Palazzo Strozzi","citta":"Firenze","indirizzo":"Piazza degli Strozzi","lat":43.77124,"lon":11.25176,"mostre":[{"titolo":"Broken. Il potere del frammento","fino":"2027-01-24"},{"titolo":"Burrowed","persone":"Joanna Piotrowska","fino":"2027-01-24"}]},{"luogo":"Palazzo Medici Riccardi","citta":"Firenze","indirizzo":"Via Cavour 3","lat":43.77521,"lon":11.25573,"mostre":[{"titolo":"Oltre il Rinascimento. Tra Dürer e Parmigianino","fino":"2027-01-10"},{"titolo":"San Francesco d'Assisi e Giuseppe Nicola Nasini","fino":"2027-01-31"}]},{"luogo":"Museo Novecento","citta":"Firenze","indirizzo":"Piazza di Santa Maria Novella 10","lat":43.77299,"lon":11.24907,"mostre":[{"titolo":"Victor Man","persone":"A cura di Sergio Risaliti","fino":"2027-03-07"},{"titolo":"Danielle McKinney. Tra noi","fino":"2027-02-28"},{"titolo":"Daniela Comani. Orlando dopo Orlando","fino":"2027-02-28"},{"titolo":"Stimmung. Attraverso le opere della Collezione","fino":"2027-03-07"}]},{"luogo":"Forte Belvedere","citta":"Firenze","indirizzo":"Via di San Leonardo 1","lat":43.76316,"lon":11.2537},{"luogo":"Manifattura Tabacchi","citta":"Firenze","indirizzo":"Via delle Cascine 35","lat":43.78549,"lon":11.22447},{"luogo":"MAD Murate Art District","citta":"Firenze","indirizzo":"Piazza delle Murate","lat":43.76945,"lon":11.26769,"mostre":[{"titolo":"Arno. Storie di riconciliazione tra Firenze e il suo fiume","persone":"Roberto Ghezzi, a cura di Valentina Gensini","fino":"2027-01-04"}]},{"luogo":"Museo Sant'Orsola","citta":"Firenze","indirizzo":"Via Guelfa 21","lat":43.77745,"lon":11.25507},{"luogo":"Villa Bardini","citta":"Firenze","indirizzo":"Costa San Giorgio 2","lat":43.76399,"lon":11.25617,"mostre":[{"titolo":"Viaggio in Oriente","persone":"Michael Yamashita, a cura di Marco Cattaneo","fino":"2027-04-12"}]},{"luogo":"Chiasso Perduto","citta":"Firenze","indirizzo":"Via de' Coverelli 4r","lat":43.76823,"lon":11.24897},{"luogo":"Artiglieria","citta":"Firenze","indirizzo":"Via Cittadella 4","lat":43.77945,"lon":11.24295},{"luogo":"BHMF – The Recovery Plan","citta":"Firenze","indirizzo":"Via Santa Reparata 19R","lat":43.77866,"lon":11.25635},{"luogo":"Toast Project Space","citta":"Firenze","indirizzo":"Via Elsa Morante 1","lat":43.78606,"lon":11.22217},{"luogo":"Bagasseria","citta":"Firenze","indirizzo":"Via dell'Agnolo 25R","lat":43.76994,"lon":11.26528,"mostre":[{"titolo":"Itaca interiore","persone":"Simone Piras, testi di Cristina Tedde","dal":"2026-12-05","fino":"2027-01-05"}]},{"luogo":"Fondazione Alinari per la Fotografia","citta":"Firenze","indirizzo":"Via Vittorio Emanuele II 64","lat":43.78938,"lon":11.25649},{"luogo":"Galleria Schema Polis","citta":"Carmignano (PO)","lat":43.8097,"lon":11.0137},{"luogo":"Magazzini Generali","citta":"Livorno","indirizzo":"Via della Cinta Esterna 48/50","lat":43.55969,"lon":10.30898},{"luogo":"Palazzo delle Papesse","citta":"Siena","indirizzo":"Via di Città 126","lat":43.31706,"lon":11.33048,"mostre":[{"titolo":"What We Carry With Us","persone":"Subodh Gupta","fino":"2027-05-03"}]},{"luogo":"Spazio CU.RA","citta":"Poppi (AR)","indirizzo":"Via dei Bianchi 11/b","lat":43.72288,"lon":11.7651},{"luogo":"Open Studio Italo Bolano","citta":"Prato","indirizzo":"Via Fra Bartolomeo 57","lat":43.87651,"lon":11.10303},{"luogo":"ONDO","citta":"Pistoia","indirizzo":"Via Giovanni Verga 6","lat":43.92338,"lon":10.91679},{"luogo":"Palazzo Buontalenti","citta":"Pistoia","indirizzo":"Via Abbi Pazienza 1","lat":43.93511,"lon":10.91535,"mostre":[{"titolo":"Una scena, tre direzioni","persone":"Barni, Buscioni, Ruffi dalla donazione Carlo Palli","fino":"2027-02-21"}]},{"luogo":"Galleria FuoriCampo","citta":"Siena","indirizzo":"Via dei Termini 44","lat":43.32022,"lon":11.33076},{"luogo":"ME Vannucci","citta":"Pistoia","indirizzo":"Via Gorizia 122","lat":43.92532,"lon":10.92194,"mostre":[{"titolo":"Bazooka Joe","persone":"Gianni Ruffi, a cura di Marco Bazzini","fino":"2027-02-13"}]},{"luogo":"Tenuta Dello Scompiglio","citta":"Vorno, Capannori (LU)","indirizzo":"Via di Vorno 67","lat":43.79731,"lon":10.51253},{"luogo":"Museo d'Inverno","citta":"Siena","indirizzo":"Via Pian d'Ovile 29","lat":43.32296,"lon":11.33051},{"luogo":"Kinkaleri","citta":"Prato","indirizzo":"Via Santa Chiara 38","lat":43.87665,"lon":11.09972},{"luogo":"Centro Pecci","citta":"Prato","indirizzo":"Viale della Repubblica 277","lat":43.8607,"lon":11.10835,"mostre":[{"titolo":"Abracadabra. Come per magia","persone":"Karen Kilimnik","fino":"2027-04-04"},{"titolo":"Pompamagna. Le forme del potere","persone":"Alex Ayed","fino":"2027-04-04"},{"titolo":"Villa Delizia. Mettetevi scomodi","persone":"Lorenza Longhi","fino":"2027-01-10"}]},{"luogo":"Corte Genova","citta":"Prato","indirizzo":"Via Genova 17","lat":43.87732,"lon":11.08742},{"luogo":"Lottozero","citta":"Prato","indirizzo":"Via Arno 10","lat":43.89195,"lon":11.0854},{"luogo":"Dryphoto","citta":"Prato","indirizzo":"Via delle Segherie 33","lat":43.88233,"lon":11.08917},{"luogo":"Spazio A","citta":"Pistoia","indirizzo":"Via Amati 13","lat":43.93109,"lon":10.91792,"mostre":[{"titolo":"Stress Test","persone":"Andro Eradze","fino":"2027-01-09"}]},{"luogo":"ChorAsis – Villa Rospigliosi","citta":"Prato","indirizzo":"Via Firenze 85","lat":43.87417,"lon":11.12011},{"luogo":"MOO","citta":"Prato","indirizzo":"Via San Giorgio 9a","lat":43.883,"lon":11.09894,"mostre":[{"titolo":"Futuro fantastico","persone":"Alessandro Poli","fino":"2027-02-26"}]},{"luogo":"Galleria Fidanda","citta":"Livorno","indirizzo":"Via della Venezia 7","lat":43.55288,"lon":10.30689},{"luogo":"Forno Project","citta":"Livorno","indirizzo":"Scali della Fortezza Nuova","lat":43.55397,"lon":10.31186},{"luogo":"Gian Marco Casini Gallery","citta":"Livorno","indirizzo":"Piazza Santi Pietro e Paolo 6","lat":43.54641,"lon":10.30873},{"luogo":"L'Appalto","citta":"Firenze","indirizzo":"Via Faentina 115/R","lat":43.79806,"lon":11.27441},{"luogo":"mudaC","citta":"Carrara","indirizzo":"Via Canal del Rio 3A","lat":44.07522,"lon":10.10308,"mostre":[{"titolo":"(Yours) in the Undoing – Nel (tuo) disfare","fino":"2027-01-10"}]},{"luogo":"Street Levels Gallery – via Melegnano","citta":"Firenze","indirizzo":"Via di Melegnano 4R","lat":43.7732,"lon":11.24419},{"luogo":"Galleria Open Art","citta":"Prato","indirizzo":"Viale della Repubblica 24","lat":43.87084,"lon":11.11478},{"luogo":"C2 Contemporanea","citta":"Firenze","indirizzo":"Via Ugo Foscolo 6","lat":43.7607,"lon":11.24076},{"luogo":"Collezione Casamonti","citta":"Firenze","indirizzo":"Lungarno Serristori 17","lat":43.76502,"lon":11.26258},{"luogo":"Galleria Immaginaria","citta":"Firenze","indirizzo":"Via del Trebbio 14R","lat":43.77296,"lon":11.25096},{"luogo":"IED Firenze – ex Teatro dell'Oriuolo","citta":"Firenze","indirizzo":"Via dell'Oriuolo 31","lat":43.77222,"lon":11.25976,"mostre":[{"titolo":"The Ballad of the Blue Kind","persone":"Benni Bosetto","dal":"2026-10-22","fino":"2026-12-23"}]},{"luogo":"Officina Giovani","citta":"Prato","indirizzo":"Piazza dei Macelli 4","lat":43.87732,"lon":11.09018},{"luogo":"ex-Edicola","citta":"Siena","indirizzo":"Via Quinto Settano 27A","lat":43.33535,"lon":11.30707},{"luogo":"ieedificio57","citta":"San Gimignano","indirizzo":"Via di Berignano 57","lat":43.46517,"lon":11.04227,"mostre":[{"titolo":"Assolutamente meraviglioso!","persone":"Michelangelo Consani, Lori Lako","dal":"2026-09-26","fino":"2026-12-30"}]},{"luogo":"Galleria Continua","citta":"San Gimignano","indirizzo":"Via del Castello 11","lat":43.46752,"lon":11.04437,"mostre":[{"titolo":"Tomorrow I shall contradict myself","persone":"Hank Willis Thomas, Man Ray","dal":"2026-09-26","fino":"2027-01-31"},{"titolo":"Tempo Manifesto","persone":"Laura Carralero","dal":"2026-09-26","fino":"2027-01-10"},{"titolo":"La coda: appendice, traccia, memoria","persone":"mostra collettiva","dal":"2026-09-26","fino":"2027-01-10"}]},{"luogo":"Tethys Gallery","citta":"Firenze","indirizzo":"Via dei Vellutini 17r","lat":43.76721,"lon":11.24991,"mostre":[{"titolo":"Bleibt","persone":"Núria Sendros e Paul Pestelli","dal":"2026-12-05"}]}]}
+{
+  "spazi": [
+    {
+      "luogo": "Accademia di Belle Arti di Firenze",
+      "citta": "Firenze",
+      "indirizzo": "Via Ricasoli 66",
+      "lat": 43.77705,
+      "lon": 11.25947
+    },
+    {
+      "luogo": "Villa Romana",
+      "citta": "Firenze",
+      "indirizzo": "Via Senese 68",
+      "lat": 43.75407,
+      "lon": 11.23917
+    },
+    {
+      "luogo": "Rifugio Digitale",
+      "citta": "Firenze",
+      "indirizzo": "Via della Fornace 41",
+      "lat": 43.76403,
+      "lon": 11.26867,
+      "mostre": [
+        {
+          "titolo": "Maggie's Centre: The Therapeutic Power of Architecture",
+          "fino": "2027-01-09"
+        }
+      ]
+    },
+    {
+      "luogo": "Galleria Il Ponte",
+      "citta": "Firenze",
+      "indirizzo": "Via di Mezzo 42/b",
+      "lat": 43.77232,
+      "lon": 11.26351
+    },
+    {
+      "luogo": "B.east Gallery",
+      "citta": "Firenze",
+      "indirizzo": "Via di Mezzo 40/A",
+      "lat": 43.7723,
+      "lon": 11.26376
+    },
+    {
+      "luogo": "Galleria Poggiali",
+      "citta": "Firenze",
+      "indirizzo": "Via della Scala 35/a",
+      "lat": 43.77433,
+      "lon": 11.24716,
+      "mostre": [
+        {
+          "titolo": "Enzo Cucchi vs Canemorto / Canemorto vs Enzo Cucchi",
+          "persone": "Enzo Cucchi, Canemorto",
+          "fino": "2027-02-27"
+        }
+      ]
+    },
+    {
+      "luogo": "Frittelli Arte Contemporanea",
+      "citta": "Firenze",
+      "indirizzo": "Via Val di Marina 15",
+      "lat": 43.79715,
+      "lon": 11.21756,
+      "mostre": [
+        {
+          "titolo": "Paolo Masi 93",
+          "persone": "Paolo Masi",
+          "fino": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "luogo": "Aria Art Gallery",
+      "citta": "Firenze",
+      "indirizzo": "Borgo Santi Apostoli 40r",
+      "lat": 43.76938,
+      "lon": 11.25251,
+      "mostre": [
+        {
+          "titolo": "Crossing the Ascent: The Weight of Light",
+          "persone": "Hala Al Khalifa, a cura di Mohamed Ogbi",
+          "fino": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "luogo": "Fondazione Il Bisonte",
+      "citta": "Firenze",
+      "indirizzo": "Via di San Niccolò 24r",
+      "lat": 43.76432,
+      "lon": 11.26259
+    },
+    {
+      "luogo": "Tornabuoni Arte",
+      "citta": "Firenze",
+      "indirizzo": "Lungarno Benvenuto Cellini 3",
+      "lat": 43.7642,
+      "lon": 11.26958
+    },
+    {
+      "luogo": "Street Levels Gallery",
+      "citta": "Firenze",
+      "indirizzo": "Via Palazzuolo 74AR",
+      "lat": 43.77362,
+      "lon": 11.24692
+    },
+    {
+      "luogo": "LdM Gallery",
+      "citta": "Firenze",
+      "indirizzo": "Via de' Pucci 4",
+      "lat": 43.77445,
+      "lon": 11.25745,
+      "mostre": [
+        {
+          "titolo": "Symbiosis – Shaping Nature",
+          "persone": "a cura di Špela Zidar",
+          "dal": "2026-11-19",
+          "fino": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "luogo": "Galleria La Fonderia",
+      "citta": "Firenze",
+      "indirizzo": "Via della Fonderia 42R",
+      "lat": 43.7736,
+      "lon": 11.23482,
+      "mostre": [
+        {
+          "titolo": "Altrove",
+          "persone": "Roberto Ghezzi",
+          "dal": "2026-11-07",
+          "fino": "2027-01-16"
+        }
+      ]
+    },
+    {
+      "luogo": "Bunker Galleria",
+      "citta": "Firenze",
+      "indirizzo": "Via San Gallo 108R",
+      "lat": 43.78194,
+      "lon": 11.26036
+    },
+    {
+      "luogo": "SRISA Gallery",
+      "citta": "Firenze",
+      "indirizzo": "Via San Gallo 53r",
+      "lat": 43.77892,
+      "lon": 11.25744
+    },
+    {
+      "luogo": "Spazio Sassetti",
+      "citta": "Firenze",
+      "indirizzo": "Via dei Sassetti 1",
+      "lat": 43.77079,
+      "lon": 11.2527,
+      "mostre": [
+        {
+          "titolo": "Solo il tempo è nostro",
+          "persone": "Romano Oliveri, a cura di Alice Falsaperla",
+          "dal": "2026-12-11",
+          "fino": "2027-01-09"
+        }
+      ]
+    },
+    {
+      "luogo": "Crumb Gallery",
+      "citta": "Firenze",
+      "indirizzo": "Via San Gallo 191/r",
+      "lat": 43.78312,
+      "lon": 11.26122
+    },
+    {
+      "luogo": "Spazio Marameo",
+      "citta": "Firenze",
+      "indirizzo": "Borgo Santi Apostoli 8",
+      "lat": 43.76929,
+      "lon": 11.25273
+    },
+    {
+      "luogo": "Galleria Alessandro Bagnai",
+      "citta": "Firenze",
+      "indirizzo": "Via Maggio 19/21r",
+      "lat": 43.76639,
+      "lon": 11.24889
+    },
+    {
+      "luogo": "Galleria Antonella Villanova",
+      "citta": "Firenze",
+      "indirizzo": "Via Maggio 19/21r",
+      "lat": 43.76639,
+      "lon": 11.24889
+    },
+    {
+      "luogo": "Palazzo Strozzi",
+      "citta": "Firenze",
+      "indirizzo": "Piazza degli Strozzi",
+      "lat": 43.77124,
+      "lon": 11.25176,
+      "mostre": [
+        {
+          "titolo": "Broken. Il potere del frammento",
+          "fino": "2027-01-24"
+        },
+        {
+          "titolo": "Burrowed",
+          "persone": "Joanna Piotrowska",
+          "fino": "2027-01-24"
+        }
+      ]
+    },
+    {
+      "luogo": "Palazzo Medici Riccardi",
+      "citta": "Firenze",
+      "indirizzo": "Via Cavour 3",
+      "lat": 43.77521,
+      "lon": 11.25573,
+      "mostre": [
+        {
+          "titolo": "Oltre il Rinascimento. Tra Dürer e Parmigianino",
+          "fino": "2027-01-10"
+        },
+        {
+          "titolo": "San Francesco d'Assisi e Giuseppe Nicola Nasini",
+          "fino": "2027-01-31"
+        }
+      ]
+    },
+    {
+      "luogo": "Museo Novecento",
+      "citta": "Firenze",
+      "indirizzo": "Piazza di Santa Maria Novella 10",
+      "lat": 43.77299,
+      "lon": 11.24907,
+      "mostre": [
+        {
+          "titolo": "Victor Man",
+          "persone": "A cura di Sergio Risaliti",
+          "fino": "2027-03-07"
+        },
+        {
+          "titolo": "Danielle McKinney. Tra noi",
+          "fino": "2027-02-28"
+        },
+        {
+          "titolo": "Daniela Comani. Orlando dopo Orlando",
+          "fino": "2027-02-28"
+        },
+        {
+          "titolo": "Stimmung. Attraverso le opere della Collezione",
+          "fino": "2027-03-07"
+        }
+      ]
+    },
+    {
+      "luogo": "Forte Belvedere",
+      "citta": "Firenze",
+      "indirizzo": "Via di San Leonardo 1",
+      "lat": 43.76316,
+      "lon": 11.2537
+    },
+    {
+      "luogo": "Manifattura Tabacchi",
+      "citta": "Firenze",
+      "indirizzo": "Via delle Cascine 35",
+      "lat": 43.78549,
+      "lon": 11.22447
+    },
+    {
+      "luogo": "MAD Murate Art District",
+      "citta": "Firenze",
+      "indirizzo": "Piazza delle Murate",
+      "lat": 43.76945,
+      "lon": 11.26769,
+      "mostre": [
+        {
+          "titolo": "Arno. Storie di riconciliazione tra Firenze e il suo fiume",
+          "persone": "Roberto Ghezzi, a cura di Valentina Gensini",
+          "fino": "2027-01-04"
+        }
+      ]
+    },
+    {
+      "luogo": "Museo Sant'Orsola",
+      "citta": "Firenze",
+      "indirizzo": "Via Guelfa 21",
+      "lat": 43.77745,
+      "lon": 11.25507
+    },
+    {
+      "luogo": "Villa Bardini",
+      "citta": "Firenze",
+      "indirizzo": "Costa San Giorgio 2",
+      "lat": 43.76399,
+      "lon": 11.25617,
+      "mostre": [
+        {
+          "titolo": "Viaggio in Oriente",
+          "persone": "Michael Yamashita, a cura di Marco Cattaneo",
+          "fino": "2027-04-12"
+        }
+      ]
+    },
+    {
+      "luogo": "Chiasso Perduto",
+      "citta": "Firenze",
+      "indirizzo": "Via de' Coverelli 4r",
+      "lat": 43.76823,
+      "lon": 11.24897
+    },
+    {
+      "luogo": "Artiglieria",
+      "citta": "Firenze",
+      "indirizzo": "Via Cittadella 4",
+      "lat": 43.77945,
+      "lon": 11.24295
+    },
+    {
+      "luogo": "BHMF – The Recovery Plan",
+      "citta": "Firenze",
+      "indirizzo": "Via Santa Reparata 19R",
+      "lat": 43.77866,
+      "lon": 11.25635
+    },
+    {
+      "luogo": "Toast Project Space",
+      "citta": "Firenze",
+      "indirizzo": "Via Elsa Morante 1",
+      "lat": 43.78606,
+      "lon": 11.22217
+    },
+    {
+      "luogo": "Bagasseria",
+      "citta": "Firenze",
+      "indirizzo": "Via dell'Agnolo 25R",
+      "lat": 43.76994,
+      "lon": 11.26528,
+      "mostre": [
+        {
+          "titolo": "Itaca interiore",
+          "persone": "Simone Piras, testi di Cristina Tedde",
+          "dal": "2026-12-05",
+          "fino": "2027-01-05"
+        }
+      ]
+    },
+    {
+      "luogo": "Fondazione Alinari per la Fotografia",
+      "citta": "Firenze",
+      "indirizzo": "Via Vittorio Emanuele II 64",
+      "lat": 43.78938,
+      "lon": 11.25649
+    },
+    {
+      "luogo": "Galleria Schema Polis",
+      "citta": "Carmignano (PO)",
+      "lat": 43.8097,
+      "lon": 11.0137
+    },
+    {
+      "luogo": "Magazzini Generali",
+      "citta": "Livorno",
+      "indirizzo": "Via della Cinta Esterna 48/50",
+      "lat": 43.55969,
+      "lon": 10.30898
+    },
+    {
+      "luogo": "Palazzo delle Papesse",
+      "citta": "Siena",
+      "indirizzo": "Via di Città 126",
+      "lat": 43.31706,
+      "lon": 11.33048,
+      "mostre": [
+        {
+          "titolo": "What We Carry With Us",
+          "persone": "Subodh Gupta",
+          "fino": "2027-05-03"
+        }
+      ]
+    },
+    {
+      "luogo": "Spazio CU.RA",
+      "citta": "Poppi (AR)",
+      "indirizzo": "Via dei Bianchi 11/b",
+      "lat": 43.72288,
+      "lon": 11.7651
+    },
+    {
+      "luogo": "Open Studio Italo Bolano",
+      "citta": "Prato",
+      "indirizzo": "Via Fra Bartolomeo 57",
+      "lat": 43.87651,
+      "lon": 11.10303
+    },
+    {
+      "luogo": "ONDO",
+      "citta": "Pistoia",
+      "indirizzo": "Via Giovanni Verga 6",
+      "lat": 43.92338,
+      "lon": 10.91679
+    },
+    {
+      "luogo": "Palazzo Buontalenti",
+      "citta": "Pistoia",
+      "indirizzo": "Via Abbi Pazienza 1",
+      "lat": 43.93511,
+      "lon": 10.91535,
+      "mostre": [
+        {
+          "titolo": "Una scena, tre direzioni",
+          "persone": "Barni, Buscioni, Ruffi dalla donazione Carlo Palli",
+          "fino": "2027-02-21"
+        }
+      ]
+    },
+    {
+      "luogo": "Galleria FuoriCampo",
+      "citta": "Siena",
+      "indirizzo": "Via dei Termini 44",
+      "lat": 43.32022,
+      "lon": 11.33076
+    },
+    {
+      "luogo": "ME Vannucci",
+      "citta": "Pistoia",
+      "indirizzo": "Via Gorizia 122",
+      "lat": 43.92532,
+      "lon": 10.92194,
+      "mostre": [
+        {
+          "titolo": "Bazooka Joe",
+          "persone": "Gianni Ruffi, a cura di Marco Bazzini",
+          "fino": "2027-02-13"
+        }
+      ]
+    },
+    {
+      "luogo": "Tenuta Dello Scompiglio",
+      "citta": "Vorno, Capannori (LU)",
+      "indirizzo": "Via di Vorno 67",
+      "lat": 43.79731,
+      "lon": 10.51253
+    },
+    {
+      "luogo": "Museo d'Inverno",
+      "citta": "Siena",
+      "indirizzo": "Via Pian d'Ovile 29",
+      "lat": 43.32296,
+      "lon": 11.33051
+    },
+    {
+      "luogo": "Kinkaleri",
+      "citta": "Prato",
+      "indirizzo": "Via Santa Chiara 38",
+      "lat": 43.87665,
+      "lon": 11.09972
+    },
+    {
+      "luogo": "Centro Pecci",
+      "citta": "Prato",
+      "indirizzo": "Viale della Repubblica 277",
+      "lat": 43.8607,
+      "lon": 11.10835,
+      "mostre": [
+        {
+          "titolo": "Abracadabra. Come per magia",
+          "persone": "Karen Kilimnik",
+          "fino": "2027-04-04"
+        },
+        {
+          "titolo": "Pompamagna. Le forme del potere",
+          "persone": "Alex Ayed",
+          "fino": "2027-04-04"
+        },
+        {
+          "titolo": "Villa Delizia. Mettetevi scomodi",
+          "persone": "Lorenza Longhi",
+          "fino": "2027-01-10"
+        }
+      ]
+    },
+    {
+      "luogo": "Corte Genova",
+      "citta": "Prato",
+      "indirizzo": "Via Genova 17",
+      "lat": 43.87732,
+      "lon": 11.08742
+    },
+    {
+      "luogo": "Lottozero",
+      "citta": "Prato",
+      "indirizzo": "Via Arno 10",
+      "lat": 43.89195,
+      "lon": 11.0854
+    },
+    {
+      "luogo": "Dryphoto",
+      "citta": "Prato",
+      "indirizzo": "Via delle Segherie 33",
+      "lat": 43.88233,
+      "lon": 11.08917
+    },
+    {
+      "luogo": "Spazio A",
+      "citta": "Pistoia",
+      "indirizzo": "Via Amati 13",
+      "lat": 43.93109,
+      "lon": 10.91792,
+      "mostre": [
+        {
+          "titolo": "Stress Test",
+          "persone": "Andro Eradze",
+          "fino": "2027-01-09"
+        }
+      ]
+    },
+    {
+      "luogo": "ChorAsis – Villa Rospigliosi",
+      "citta": "Prato",
+      "indirizzo": "Via Firenze 85",
+      "lat": 43.87417,
+      "lon": 11.12011
+    },
+    {
+      "luogo": "MOO",
+      "citta": "Prato",
+      "indirizzo": "Via San Giorgio 9a",
+      "lat": 43.883,
+      "lon": 11.09894,
+      "mostre": [
+        {
+          "titolo": "Futuro fantastico",
+          "persone": "Alessandro Poli",
+          "fino": "2027-02-26"
+        }
+      ]
+    },
+    {
+      "luogo": "Galleria Fidanda",
+      "citta": "Livorno",
+      "indirizzo": "Via della Venezia 7",
+      "lat": 43.55288,
+      "lon": 10.30689
+    },
+    {
+      "luogo": "Forno Project",
+      "citta": "Livorno",
+      "indirizzo": "Scali della Fortezza Nuova",
+      "lat": 43.55397,
+      "lon": 10.31186
+    },
+    {
+      "luogo": "Gian Marco Casini Gallery",
+      "citta": "Livorno",
+      "indirizzo": "Piazza Santi Pietro e Paolo 6",
+      "lat": 43.54641,
+      "lon": 10.30873
+    },
+    {
+      "luogo": "L'Appalto",
+      "citta": "Firenze",
+      "indirizzo": "Via Faentina 115/R",
+      "lat": 43.79806,
+      "lon": 11.27441,
+      "mostre": [
+        {
+          "titolo": "Personalissime Sculture",
+          "persone": "Alfredo Aceto, Andrea Bocca, Bea Bonafini, Federica Balconi, Federico Cantale",
+          "dal": "2026-09-12",
+          "fino": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "luogo": "mudaC",
+      "citta": "Carrara",
+      "indirizzo": "Via Canal del Rio 3A",
+      "lat": 44.07522,
+      "lon": 10.10308,
+      "mostre": [
+        {
+          "titolo": "(Yours) in the Undoing – Nel (tuo) disfare",
+          "fino": "2027-01-10"
+        }
+      ]
+    },
+    {
+      "luogo": "Street Levels Gallery – via Melegnano",
+      "citta": "Firenze",
+      "indirizzo": "Via di Melegnano 4R",
+      "lat": 43.7732,
+      "lon": 11.24419
+    },
+    {
+      "luogo": "Galleria Open Art",
+      "citta": "Prato",
+      "indirizzo": "Viale della Repubblica 24",
+      "lat": 43.87084,
+      "lon": 11.11478
+    },
+    {
+      "luogo": "C2 Contemporanea",
+      "citta": "Firenze",
+      "indirizzo": "Via Ugo Foscolo 6",
+      "lat": 43.7607,
+      "lon": 11.24076
+    },
+    {
+      "luogo": "Collezione Casamonti",
+      "citta": "Firenze",
+      "indirizzo": "Lungarno Serristori 17",
+      "lat": 43.76502,
+      "lon": 11.26258
+    },
+    {
+      "luogo": "Galleria Immaginaria",
+      "citta": "Firenze",
+      "indirizzo": "Via del Trebbio 14R",
+      "lat": 43.77296,
+      "lon": 11.25096
+    },
+    {
+      "luogo": "IED Firenze – ex Teatro dell'Oriuolo",
+      "citta": "Firenze",
+      "indirizzo": "Via dell'Oriuolo 31",
+      "lat": 43.77222,
+      "lon": 11.25976,
+      "mostre": [
+        {
+          "titolo": "The Ballad of the Blue Kind",
+          "persone": "Benni Bosetto",
+          "dal": "2026-10-22",
+          "fino": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "luogo": "Officina Giovani",
+      "citta": "Prato",
+      "indirizzo": "Piazza dei Macelli 4",
+      "lat": 43.87732,
+      "lon": 11.09018
+    },
+    {
+      "luogo": "ex-Edicola",
+      "citta": "Siena",
+      "indirizzo": "Via Quinto Settano 27A",
+      "lat": 43.33535,
+      "lon": 11.30707
+    },
+    {
+      "luogo": "ieedificio57",
+      "citta": "San Gimignano",
+      "indirizzo": "Via di Berignano 57",
+      "lat": 43.46517,
+      "lon": 11.04227,
+      "mostre": [
+        {
+          "titolo": "Assolutamente meraviglioso!",
+          "persone": "Michelangelo Consani, Lori Lako",
+          "dal": "2026-09-26",
+          "fino": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "luogo": "Galleria Continua",
+      "citta": "San Gimignano",
+      "indirizzo": "Via del Castello 11",
+      "lat": 43.46752,
+      "lon": 11.04437,
+      "mostre": [
+        {
+          "titolo": "Tomorrow I shall contradict myself",
+          "persone": "Hank Willis Thomas, Man Ray",
+          "dal": "2026-09-26",
+          "fino": "2027-01-31"
+        },
+        {
+          "titolo": "Tempo Manifesto",
+          "persone": "Laura Carralero",
+          "dal": "2026-09-26",
+          "fino": "2027-01-10"
+        },
+        {
+          "titolo": "La coda: appendice, traccia, memoria",
+          "persone": "mostra collettiva",
+          "dal": "2026-09-26",
+          "fino": "2027-01-10"
+        }
+      ]
+    },
+    {
+      "luogo": "Tethys Gallery",
+      "citta": "Firenze",
+      "indirizzo": "Via dei Vellutini 17r",
+      "lat": 43.76721,
+      "lon": 11.24991,
+      "mostre": [
+        {
+          "titolo": "Bleibt",
+          "persone": "Núria Sendros e Paul Pestelli",
+          "dal": "2026-12-05"
+        }
+      ]
+    }
+  ]
+}
