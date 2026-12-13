@@ -703,6 +703,13 @@
           "dal": "2026-12-05"
         }
       ]
+    },
+    {
+      "luogo": "Villa Fabbricotti",
+      "citta": "Firenze",
+      "indirizzo": "Via Vittorio Emanuele II 64",
+      "lat": 43.79057,
+      "lon": 11.25738
     }
   ]
 }
