@@ -328,7 +328,7 @@ Promise.all([fetch('eventi.json?'+Date.now()).then(r => r.json()), fetch('spazi.
   extra.forEach(x=>{if(!spaces.some(y=>norm(y.luogo)===norm(x.luogo)))spaces.push(x);});
   const events=rows.map(([luogo,persone,titolo,fino])=>({...spaces.find(x=>norm(x.luogo)===norm(luogo)),luogo,persone,titolo,fino:'2027-'+fino,tipo:'Mostra'}));
   events.forEach(e=>{const x=spaces.find(y=>norm(y.luogo)===norm(e.luogo));if(!x)return;x.mostre=x.mostre||[];if(!x.mostre.some(m=>norm(m.titolo)===norm(e.titolo)||norm(m.titolo)===norm(e.persone+' '+e.titolo)))x.mostre.push({titolo:e.titolo,persone:e.persone,fino:e.fino});});
-  dati=d.settimana==='14.12 – 20.12'?(adesso()<new Date('2027-01-17T19:00:00+01:00')?{modalita:'festivita',settimana:'21.12 – 06.01',posts:{},eventi:events}:{...d,settimana:'18.01 – 24.01',eventi:[]}):d;
+  dati=d.settimana==='14.12 – 20.12'?(adesso()<new Date('2027-01-17T19:00:00+01:00')?{modalita:'festivita',settimana:'21.12 – 06.01',posts:{Firenze:'https://www.instagram.com/share/JjOR90KBi'},eventi:events}:{...d,settimana:'18.01 – 24.01',eventi:[]}):d;
   dati.spazi=spaces;
   dati.eventi.forEach(e => { const s = dati.spazi.find(x => norm(x.luogo) === norm(e.luogo)); if (s) { e.lat = s.lat; e.lon = s.lon; } }); // la posizione precisa è quella dello spazio
   document.getElementById('week').textContent = dati.modalita==='festivita'?'Mostre da visitare durante le feste':'Settimana '+dati.settimana;
