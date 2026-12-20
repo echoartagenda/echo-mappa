@@ -60,6 +60,10 @@ aside h2{font:300 clamp(36px,5vw,58px)/.92 "Inter Tight","Helvetica Neue",Helvet
 .ev .pe{display:block;text-transform:uppercase;line-height:1.12}
 .ev .q{display:flex;align-items:center;gap:7px;line-height:1.12}
 .ev.past,.day.past{opacity:.45}
+.fest-show{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;color:var(--ink)}
+.fest-show:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.fest-show.sel em{text-decoration:underline}
+.fest-show+.fest-show{margin-top:8px}
 .foot{font-size:14px;color:var(--soft);margin-top:20px;border-top:1px solid var(--ink);padding-top:10px}
 .foot a{color:var(--ink)}
 /* marker */
@@ -212,7 +216,25 @@ function inCorso(sp, now){ // le mostre in corso nello spazio (spazi.json), finc
   if (!m.length) return '';
   return '<span class="ic">In corso</span>'+m.map(x => '<span class="im"><b>'+esc(x.titolo)+'</b>'+(x.persone ? '<br>'+esc(x.persone) : '')+(x.fino ? '<br><span class="if">fino al '+new Date(x.fino+'T00:00:00').toLocaleDateString('it-IT',{day:'numeric',month:'long'})+'</span>' : '')+'</span>').join('');
 }
+const fineMostra=e=>'Fino al '+new Date(e.fino+'T00:00:00').toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
+function renderFestivita(){
+  const now=adesso();markers.forEach(m=>m.remove());markers=[];linee.clearLayers();
+  const ev=dati.eventi.map((e,i)=>({...e,i})).filter(e=>now<=new Date(e.fino+'T23:59:59'));
+  const gruppi=new Map();
+  ev.forEach(e=>{if(!gruppi.has(e.citta))gruppi.set(e.citta,new Map());const g=gruppi.get(e.citta);if(!g.has(e.luogo))g.set(e.luogo,[]);g.get(e.luogo).push(e);});
+  dati.spazi.forEach(sp=>{
+    const es=ev.filter(e=>norm(e.luogo)===norm(sp.luogo));
+    const m=L.marker(vis(sp),{icon:es.length?icon('y'):iconSpazio,title:sp.luogo,zIndexOffset:es.length?100:-200}).addTo(map).bindPopup('<b>'+esc(sp.luogo)+'</b><br>'+esc(sp.citta)+'<br>'+inCorso(sp,now)+'<a href="'+gmaps(sp)+'" target="_blank" rel="noopener">Portami lì →</a>');
+    m.bindTooltip(esc(sp.luogo),{permanent:!!es.length,direction:es.length?'right':'top',offset:es.length?[10,0]:[0,-8],className:'fermata'});
+    if(es.length)m.on('click',()=>{sel=es[0].i;highlight();apri(es[0]);});markers.push(m);
+  });
+  document.getElementById('giorni').style.display='none';
+  document.getElementById('giorni').nextElementSibling.innerHTML='<span><i class="d s"></i>Spazio d’arte</span><span><i class="d y"></i>Mostre durante le feste</span>';
+  document.getElementById('list').innerHTML=Array.from(gruppi,([citta,spazi])=>'<div class="day" style="color:var(--ink)">'+esc(citta)+'</div>'+Array.from(spazi,([luogo,es])=>'<div class="ev" style="cursor:default"><span class="lu">'+esc(luogo)+'</span>'+es.map(e=>'<button type="button" class="fest-show" data-i="'+e.i+'"><em>'+esc(e.titolo)+'</em>'+(e.persone?'<span class="pe">'+esc(e.persone)+'</span>':'')+'<span class="q">'+esc(fineMostra(e))+'</span></button>').join('')+'</div>').join('')).join('');
+  etichette();highlight();
+}
 function render(){
+  if(dati.modalita==='festivita')return renderFestivita();
   const now = adesso();
   markers.forEach(m => m.remove()); markers = [];
   const ev = dati.eventi.map((e,i) => ({...e, i, s: stato(e, now)}));
@@ -266,10 +288,15 @@ let miniMap = null, miniPin = null;
 function apri(e){ // due mini schermate: il post Instagram e la mappa vera ingrandita
   setTimeout(() => map.closePopup(), 0);
   const ig = document.getElementById('pIG'), os = document.getElementById('pOSM'); ig.hidden = os.hidden = false;
+  if(dati.modalita==='festivita'){
+    document.getElementById('scheda').innerHTML='<div class="sk-st">Mostre durante le feste</div><div class="sk-b"><div class="sk-l">'+esc(e.luogo)+'</div><div class="sk-c">'+esc(e.citta)+'</div><div class="sk-t">'+esc(e.titolo)+'</div>'+(e.persone?'<div class="sk-p">'+esc(e.persone)+'</div>':'')+'<div class="sk-q">'+esc(fineMostra(e))+'</div></div><div class="sk-e"><img src="logo.svg" alt="ECHO"></div>';
+    const link=document.getElementById('igLink'),post=(dati.posts||{})[e.citta==='Firenze'?'Firenze':'Toscana'];link.href=post||'https://www.instagram.com/echo_agenda/';link.textContent=post?'Apri su Instagram →':'Echo su Instagram →';
+  }else{
   const id = (dati.post.match(/\/p\/([^\/]+)/) || [])[1];
   const st = e.s || stato(e, adesso()), gg = new Date(e.data+'T00:00:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
   document.getElementById('scheda').innerHTML = '<div class="sk-st" style="background:'+col[st.k]+(st.k === 'g' ? ';color:#fff' : '')+'">'+esc(st.k === 'g' ? st.txt : gg)+'</div><div class="sk-b"><div class="sk-l">'+esc(e.luogo)+'</div><div class="sk-c">'+esc(e.citta)+'</div><div class="sk-t">'+esc(e.titolo)+'</div>'+(e.persone ? '<div class="sk-p">'+esc(e.persone)+'</div>' : '')+'<div class="sk-q">'+(e.fino ? esc(periodo(e)) : esc(e.tipo)+' '+esc(gg)+(e.inizio ? ' H'+esc(e.inizio)+(e.fine ? '–'+esc(e.fine) : '') : ''))+'</div></div><div class="sk-e"><img src="logo.svg" alt="ECHO"></div>';
   document.getElementById('igLink').href = 'https://www.instagram.com/p/'+id+'/?img_index='+(e.slide || 1);
+  }
   document.getElementById('goLink').href = gmaps(e);
   if (!miniMap){ miniMap = L.map('mini', {zoomControl:false}); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'&copy; OpenStreetMap'}).addTo(miniMap); miniMap.attributionControl.setPrefix(''); }
   miniMap.invalidateSize(); miniMap.setView([e.lat, e.lon], 17);
@@ -279,7 +306,7 @@ function apri(e){ // due mini schermate: il post Instagram e la mappa vera ingra
 function chiudi(){ document.getElementById('pIG').hidden = document.getElementById('pOSM').hidden = true; }
 document.querySelectorAll('.mini .x').forEach(b => b.onclick = chiudi);
 map.on('click', chiudi);
-function highlight(){ document.querySelectorAll('.ev').forEach(b => b.classList.toggle('sel', Number(b.dataset.i)===sel)); }
+function highlight(){ document.querySelectorAll('.ev[data-i],.fest-show').forEach(b => b.classList.toggle('sel', Number(b.dataset.i)===sel)); }
 
 const scegli = ev => {
   const b = ev.target.closest('[data-i]'); if (!b) return;
@@ -296,9 +323,16 @@ vFi.onclick = () => { map.fitBounds(FIRENZE); vFi.classList.add('on'); vTo.class
 vTo.onclick = () => { map.fitBounds(L.latLngBounds(dati.eventi.concat(dati.spazi || []).map(e=>[e.lat,e.lon])).pad(0.15)); vTo.classList.add('on'); vFi.classList.remove('on'); };
 
 Promise.all([fetch('eventi.json?'+Date.now()).then(r => r.json()), fetch('spazi.json?'+Date.now()).then(r => r.json()).catch(() => ({spazi:[]}))]).then(([d, sp]) => {
-  dati = d; dati.spazi = sp.spazi || [];
+  const rows=[["MAD Murate Art District","Roberto Ghezzi","Arno. Storie di riconciliazione tra Firenze e il suo fiume","01-04"],["MAD Murate Art District","Maria Iorio e Raphaël Cuomo","But Water Remembers Otherwise","01-23"],["Manifattura Tabacchi","Collettivo Specific","Universal Specific","03-03"],["Museo Novecento","","Victor Man","03-07"],["Museo Novecento","","Stimmung. Attraverso le opere della collezione","03-07"],["Museo Novecento","Danielle McKinney","Tra noi","02-28"],["Museo Novecento","Daniela Comani","Orlando dopo Orlando","02-28"],["Palazzo Strozzi","","Broken. Il potere del frammento","01-24"],["Palazzo Strozzi","Joanna Piotrowska","Burrowed","01-24"],["Villa Bardini","Michael Yamashita","Viaggio in Oriente","04-12"],["Villa Bardini","Ruth Orkin","An American Girl in Italy","03-31"],["mudaC","","(Yours) in the Undoing – Nel (tuo) disfare","01-10"],["Fondazione Ragghianti","","Lo spazio esteso. Percorsi d’arte negli anni Ottanta","01-10"],["Palazzo Blu","Edward Hopper","New York e oltre","03-07"],["Palazzo Buontalenti","Barni, Buscioni, Ruffi dalla donazione Carlo Palli","Una scena, tre direzioni","02-21"],["Palazzo de’ Rossi","Carol Rama","In Visita","02-14"],["Centro Pecci","Karen Kilimnik","Abracadabra. Come per magia","04-04"],["Centro Pecci","Alex Ayed","Pompamagna. Le forme del potere","04-04"],["Centro Pecci","Lorenza Longhi","Villa Delizia. Mettetevi scomodi","01-10"],["Centro Pecci","","Vivono. Documenti","01-31"],["Palazzo delle Papesse","Subodh Gupta","What We Carry With Us","05-03"]],extra=[{"luogo":"Fondazione Ragghianti","citta":"Lucca","indirizzo":"Via San Micheletto 3","lat":43.84246,"lon":10.51068},{"luogo":"Palazzo Blu","citta":"Pisa","indirizzo":"Lungarno Gambacorti 9","lat":43.71567,"lon":10.39976},{"luogo":"Palazzo de’ Rossi","citta":"Pistoia","indirizzo":"Via de’ Rossi 26","lat":43.93494,"lon":10.91577}];
+  const spaces=sp.spazi||[];
+  extra.forEach(x=>{if(!spaces.some(y=>norm(y.luogo)===norm(x.luogo)))spaces.push(x);});
+  const events=rows.map(([luogo,persone,titolo,fino])=>({...spaces.find(x=>norm(x.luogo)===norm(luogo)),luogo,persone,titolo,fino:'2027-'+fino,tipo:'Mostra'}));
+  events.forEach(e=>{const x=spaces.find(y=>norm(y.luogo)===norm(e.luogo));if(!x)return;x.mostre=x.mostre||[];if(!x.mostre.some(m=>norm(m.titolo)===norm(e.titolo)||norm(m.titolo)===norm(e.persone+' '+e.titolo)))x.mostre.push({titolo:e.titolo,persone:e.persone,fino:e.fino});});
+  dati=d.settimana==='14.12 – 20.12'?(adesso()<new Date('2027-01-17T19:00:00+01:00')?{modalita:'festivita',settimana:'21.12 – 06.01',posts:{},eventi:events}:{...d,settimana:'18.01 – 24.01',eventi:[]}):d;
+  dati.spazi=spaces;
   dati.eventi.forEach(e => { const s = dati.spazi.find(x => norm(x.luogo) === norm(e.luogo)); if (s) { e.lat = s.lat; e.lon = s.lon; } }); // la posizione precisa è quella dello spazio
-  document.getElementById('week').textContent = 'Settimana '+d.settimana;
+  document.getElementById('week').textContent = dati.modalita==='festivita'?'Mostre da visitare durante le feste':'Settimana '+dati.settimana;
+  if(dati.modalita==='festivita'){const p=document.createElement('div');p.textContent=dati.settimana;document.getElementById('week').after(p);}
   render(); setInterval(render, 60000);
 }).catch(() => { document.getElementById('list').textContent = 'Eventi non disponibili in questo momento.'; });
 }
