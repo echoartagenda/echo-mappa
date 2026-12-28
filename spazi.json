@@ -88,7 +88,14 @@
       "citta": "Firenze",
       "indirizzo": "Via di San Niccolò 24r",
       "lat": 43.76432,
-      "lon": 11.26259
+      "lon": 11.26259,
+      "mostre": [
+        {
+          "titolo": "Sunspots and Mass Excitability",
+          "persone": "David Michel Fayek, a cura di Silvia Bellotti",
+          "fino": "2027-01-15"
+        }
+      ]
     },
     {
       "luogo": "Tornabuoni Arte",
