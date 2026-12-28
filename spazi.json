@@ -717,6 +717,21 @@
       "indirizzo": "Via Vittorio Emanuele II 64",
       "lat": 43.79057,
       "lon": 11.25738
+    },
+    {
+      "luogo": "Rerum Gallery",
+      "citta": "Livorno",
+      "indirizzo": "Via Ernesto Rossi 32B",
+      "lat": 43.5475949,
+      "lon": 10.3143982,
+      "mostre": [
+        {
+          "titolo": "Cinque teste",
+          "persone": "Marlon de Azambuja · a cura di Sandra Recio",
+          "dal": "2026-11-14",
+          "fino": "2027-01-16"
+        }
+      ]
     }
   ]
 }
